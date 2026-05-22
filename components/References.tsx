@@ -51,7 +51,7 @@ export default function References() {
                 whileHover={{ scale: 1.06 }}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
                 style={{ willChange: "transform" }}
-                className="group relative bg-white aspect-[5/2] grid place-items-center"
+                className="group relative bg-card aspect-[5/2] grid place-items-center"
               >
                 <span className="font-display text-teal/40 group-hover:text-turq font-bold tracking-tight transition-colors duration-500" style={{ fontSize: "clamp(1rem, 1.6vw, 1.6rem)" }}>
                   {name}
@@ -67,7 +67,7 @@ export default function References() {
         <div className="mt-16 md:mt-24 grid md:grid-cols-2 gap-6 md:gap-8">
           {t.references.testimonials.map((tt, i) => (
             <Reveal key={i} delay={i * 0.08}>
-              <figure className="relative h-full rounded-[28px] border border-teal/10 bg-white p-8 md:p-10">
+              <figure className="relative h-full rounded-[28px] border border-teal/10 bg-card p-8 md:p-10">
                 <svg width="36" height="28" viewBox="0 0 36 28" className="text-turq mb-6" aria-hidden>
                   <path
                     fill="currentColor"

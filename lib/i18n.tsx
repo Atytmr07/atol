@@ -11,6 +11,15 @@ type ProcessStep = { title: string; desc: string };
 type Testimonial = { quote: string; author: string; role: string };
 type StatItem = { number: string; label: string };
 type FieldDef = { label: string; placeholder: string };
+type Founder = {
+  name: string;
+  role: string;
+  bio: string;
+  tagline: string;
+  initials: string;
+  image?: string;
+  socials: { label: string; href: string }[];
+};
 
 type Dict = {
   nav: {
@@ -49,6 +58,12 @@ type Dict = {
     paragraphs: Paragraph[];
     pills: string[];
     stats: StatItem[];
+    foundersEyebrow: string;
+    foundersTitleA: string;
+    foundersTitleAccent: string;
+    foundersTitleB: string;
+    foundersDesc: string;
+    founders: Founder[];
   };
   process: {
     eyebrow: string;
@@ -199,6 +214,40 @@ export const dict: Record<Locale, Dict> = {
         { number: "40+", label: "tamamlanan proje" },
         { number: "12", label: "ülke" },
         { number: "100%", label: "özveri" }
+      ],
+      foundersEyebrow: "Kurucular",
+      foundersTitleA: "Bu işin ",
+      foundersTitleAccent: "arkasındaki",
+      foundersTitleB: " ekip.",
+      foundersDesc:
+        "ATOL'u kuran iki ortak — tasarım hassasiyeti ile mühendislik disiplinini aynı masada birleştiriyor. Her projeyi başından sonuna kadar bizzat yürütüyoruz.",
+      founders: [
+        {
+          name: "Atay Tümer",
+          role: "Co-Founder · Design & Creative Direction",
+          tagline: "Marka, ürün ve mikro-deneyim tasarımı.",
+          bio: "Marka kimliklerinden 60FPS arayüzlere kadar — pikselin arkasındaki niyetle ilgileniyor. Tasarımın ölçülebilir, hızlı ve duygu uyandıran olması gerektiğine inanıyor. Strateji, görsel sistem ve motion tarafının başında.",
+          initials: "AT",
+          image: "/team/atay.jpg",
+          socials: [
+            { label: "LinkedIn", href: "#" },
+            { label: "Behance", href: "#" },
+            { label: "Twitter", href: "#" }
+          ]
+        },
+        {
+          name: "Tolga Meriç",
+          role: "Co-Founder · Engineering & Platform",
+          tagline: "Modern web mimarisi ve performans.",
+          bio: "Tasarımı satır satır koda çeviren mühendis. Next.js, edge runtime ve AI entegre ürünlerinde derinleşmiş. Performansı bir feature olarak gören, 60FPS'yi sıfırlanamaz baseline kabul eden bir ekip kurucusu.",
+          initials: "TM",
+          image: "/team/tolga.jpg",
+          socials: [
+            { label: "LinkedIn", href: "#" },
+            { label: "GitHub", href: "#" },
+            { label: "Twitter", href: "#" }
+          ]
+        }
       ]
     },
     process: {
@@ -383,6 +432,40 @@ export const dict: Record<Locale, Dict> = {
         { number: "40+", label: "shipped projects" },
         { number: "12", label: "countries" },
         { number: "100%", label: "commitment" }
+      ],
+      foundersEyebrow: "Founders",
+      foundersTitleA: "The team ",
+      foundersTitleAccent: "behind",
+      foundersTitleB: " the work.",
+      foundersDesc:
+        "ATOL is led by two co-founders who pair design rigor with engineering discipline at the same table. We run every project end-to-end — personally.",
+      founders: [
+        {
+          name: "Atay Tümer",
+          role: "Co-Founder · Design & Creative Direction",
+          tagline: "Brand, product and micro-experience design.",
+          bio: "From brand systems to 60FPS interfaces — interested in the intent behind every pixel. Believes design must be measurable, fast and emotionally resonant. Leads strategy, visual systems and motion.",
+          initials: "AT",
+          image: "/team/atay.jpg",
+          socials: [
+            { label: "LinkedIn", href: "#" },
+            { label: "Behance", href: "#" },
+            { label: "Twitter", href: "#" }
+          ]
+        },
+        {
+          name: "Tolga Meriç",
+          role: "Co-Founder · Engineering & Platform",
+          tagline: "Modern web architecture and performance.",
+          bio: "The engineer who translates design into pixel-perfect code. Deep in Next.js, edge runtime and AI-native products. Treats performance as a feature and 60FPS as a non-negotiable baseline.",
+          initials: "TM",
+          image: "/team/tolga.jpg",
+          socials: [
+            { label: "LinkedIn", href: "#" },
+            { label: "GitHub", href: "#" },
+            { label: "Twitter", href: "#" }
+          ]
+        }
       ]
     },
     process: {

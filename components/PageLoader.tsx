@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import BrandMark from "./BrandMark";
 
 export default function PageLoader() {
   const [done, setDone] = useState(false);
@@ -10,12 +11,12 @@ export default function PageLoader() {
   useEffect(() => {
     let raf = 0;
     const start = performance.now();
-    const dur = 650;
+    const dur = 2100;
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / dur);
       setProgress(p);
       if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(() => setDone(true), 120);
+      else setTimeout(() => setDone(true), 200);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -34,23 +35,27 @@ export default function PageLoader() {
             className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-turq"
             style={{ scaleX: progress, willChange: "transform" }}
           />
-          <div className="flex items-baseline gap-3 select-none">
-            <motion.span
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-5xl md:text-7xl font-extrabold tracking-tightest text-turq"
+          <div className="flex flex-col items-center gap-5 select-none">
+            <motion.div
+              initial={{ y: 10, opacity: 0, scale: 0.92 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              ATOL
-            </motion.span>
-            <motion.span
+              <BrandMark size={72} animated />
+            </motion.div>
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-[11px] font-medium tracking-[0.32em] text-teal/70 uppercase"
+              transition={{ delay: 0.2, duration: 0.4 }}
+              className="flex items-baseline gap-3"
             >
-              {Math.round(progress * 100).toString().padStart(2, "0")}
-            </motion.span>
+              <span className="font-display text-3xl md:text-4xl font-extrabold tracking-tightest text-teal">
+                ATOL
+              </span>
+              <span className="text-[11px] font-medium tracking-[0.32em] text-teal/60 uppercase tabular-nums">
+                {Math.round(progress * 100).toString().padStart(2, "0")}
+              </span>
+            </motion.div>
           </div>
         </motion.div>
       ) : null}

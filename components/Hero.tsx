@@ -59,7 +59,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
+        transition={{ delay: 2.5, duration: 0.8 }}
         className="hidden lg:flex absolute left-6 top-1/2 -translate-y-1/2 -rotate-90 origin-left text-[10px] tracking-[0.42em] font-medium text-teal/55 uppercase select-none"
       >
         {t.hero.ribbonLeft}
@@ -67,7 +67,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
+        transition={{ delay: 2.5, duration: 0.8 }}
         className="hidden lg:flex absolute right-6 top-1/2 -translate-y-1/2 rotate-90 origin-right text-[10px] tracking-[0.42em] font-medium text-teal/55 uppercase select-none"
       >
         {t.hero.ribbonRight}
@@ -81,8 +81,8 @@ export default function Hero() {
         <motion.span
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 0.6 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/15 bg-white/60 backdrop-blur-sm px-3 py-1.5 text-[11px] font-medium tracking-[0.22em] uppercase text-teal/80"
+          transition={{ delay: 2.0, duration: 0.6 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/15 bg-card/60 backdrop-blur-sm px-3 py-1.5 text-[11px] font-medium tracking-[0.22em] uppercase text-teal/80"
         >
           <span className="relative flex w-1.5 h-1.5">
             <span className="absolute inset-0 rounded-full bg-turq animate-ping opacity-70" />
@@ -102,7 +102,7 @@ export default function Hero() {
                 initial={{ y: "120%", rotate: 8, opacity: 0 }}
                 animate={{ y: 0, rotate: 0, opacity: 1 }}
                 transition={{
-                  delay: 1.15 + i * 0.09,
+                  delay: 2.15 + i * 0.09,
                   type: "spring",
                   stiffness: 220,
                   damping: 18,
@@ -121,7 +121,7 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.75, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ delay: 2.85, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mt-6 md:mt-8 max-w-2xl text-base md:text-xl text-teal/85 leading-relaxed"
         >
           <span className="font-semibold text-teal">{t.hero.subhead}</span>{" "}
@@ -131,11 +131,11 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.0, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ delay: 3.05, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 flex flex-wrap items-center justify-center gap-3 md:gap-4"
         >
           <MagneticButton as="a" href="#solutions" cursor="link">
-            <span className="inline-flex items-center gap-2 rounded-full bg-teal text-white text-sm font-medium px-6 py-3.5 hover:bg-turq transition-colors duration-500">
+            <span className="inline-flex items-center gap-2 rounded-full bg-teal text-canvas dark:bg-turq dark:text-teal-ink text-sm font-medium px-6 py-3.5 hover:bg-turq dark:hover:bg-turq-bright transition-colors duration-500">
               {t.hero.primaryCta}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M5 12h14" />
@@ -145,7 +145,7 @@ export default function Hero() {
           </MagneticButton>
 
           <MagneticButton as="a" href="#contact" cursor="link" strength={0.3}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-white/60 backdrop-blur-sm text-teal text-sm font-medium px-6 py-3.5 hover:border-turq hover:text-turq transition-colors duration-500">
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-card/60 backdrop-blur-sm text-teal text-sm font-medium px-6 py-3.5 hover:border-turq hover:text-turq transition-colors duration-500">
               <span className="w-1.5 h-1.5 rounded-full bg-turq" />
               {t.hero.secondaryCta}
             </span>
@@ -157,7 +157,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.2, duration: 0.8 }}
+        transition={{ delay: 3.25, duration: 0.8 }}
         className="absolute bottom-6 left-0 right-0 z-10 flex items-end justify-between px-6 md:px-10 text-[11px] tracking-[0.22em] uppercase text-teal/65 font-medium"
       >
         <div className="hidden md:flex flex-col gap-1">
@@ -188,8 +188,8 @@ function DecorRings() {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1, rotate: 360 }}
         transition={{
-          opacity: { duration: 1.6, delay: 1.0 },
-          scale: { duration: 1.6, delay: 1.0, ease: [0.16, 1, 0.3, 1] },
+          opacity: { duration: 1.6, delay: 2.0 },
+          scale: { duration: 1.6, delay: 2.0, ease: [0.16, 1, 0.3, 1] },
           rotate: { duration: 120, ease: "linear", repeat: Infinity }
         }}
         style={{ willChange: "transform" }}
@@ -199,8 +199,8 @@ function DecorRings() {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1, rotate: -360 }}
         transition={{
-          opacity: { duration: 1.6, delay: 1.1 },
-          scale: { duration: 1.6, delay: 1.1, ease: [0.16, 1, 0.3, 1] },
+          opacity: { duration: 1.6, delay: 2.1 },
+          scale: { duration: 1.6, delay: 2.1, ease: [0.16, 1, 0.3, 1] },
           rotate: { duration: 180, ease: "linear", repeat: Infinity }
         }}
         style={{ willChange: "transform" }}
@@ -209,7 +209,7 @@ function DecorRings() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1.6, delay: 1.2 }}
+        transition={{ duration: 1.6, delay: 2.2 }}
         className="absolute w-[min(40vw,520px)] aspect-square rounded-full border border-turq/30"
       />
     </div>

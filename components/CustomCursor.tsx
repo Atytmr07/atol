@@ -94,8 +94,8 @@ export default function CustomCursor() {
 
   const expanded = state === "view" || state === "link";
   const ringSize = expanded ? 76 : state === "drag" ? 18 : 28;
-  const ringColor = expanded ? "#5AC3C8" : "rgba(27, 82, 101, 0.35)";
-  const ringBg = state === "view" ? "rgba(90,195,200,0.95)" : "transparent";
+  const ringColor = expanded ? "rgb(var(--c-turq))" : "rgb(var(--c-teal) / 0.45)";
+  const ringBg = state === "view" ? "rgb(var(--c-turq) / 0.95)" : "transparent";
   const dotOpacity = state === "view" ? 0 : 1;
 
   return (
@@ -142,7 +142,7 @@ export default function CustomCursor() {
           translateY: "-50%",
           width: 6,
           height: 6,
-          background: "#1B5265",
+          background: "rgb(var(--c-teal))",
           opacity: dotOpacity,
           willChange: "transform, opacity"
         }}

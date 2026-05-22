@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import MagneticButton from "./MagneticButton";
 import { useI18n } from "@/lib/i18n";
@@ -123,16 +122,19 @@ function ContactForm() {
         </p>
 
         <MagneticButton cursor="link">
-          <motion.span
-            animate={sent ? { backgroundColor: "#5AC3C8" } : { backgroundColor: "#1B5265" }}
-            className="inline-flex items-center gap-2 rounded-full text-white text-sm font-medium px-6 py-3.5"
+          <span
+            className={`inline-flex items-center gap-2 rounded-full text-canvas dark:text-teal-ink text-sm font-medium px-6 py-3.5 transition-colors duration-500 ${
+              sent
+                ? "bg-turq dark:bg-turq-bright"
+                : "bg-teal dark:bg-turq hover:bg-turq dark:hover:bg-turq-bright"
+            }`}
           >
             {sent ? t.contact.sent : submitting ? t.contact.sending : t.contact.submit}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M5 12h14" />
               <path d="m13 5 7 7-7 7" />
             </svg>
-          </motion.span>
+          </span>
         </MagneticButton>
       </div>
     </form>

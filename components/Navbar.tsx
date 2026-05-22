@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MagneticButton from "./MagneticButton";
 import LangSwitch from "./LangSwitch";
+import BrandMark from "./BrandMark";
+import ThemeToggle from "./ThemeToggle";
 import { useI18n } from "@/lib/i18n";
 
 export default function Navbar() {
@@ -29,15 +31,17 @@ export default function Navbar() {
     <motion.header
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 1.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-4 md:px-8 pt-4"
+      transition={{ delay: 2.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 px-4 md:px-8 transition-[padding] duration-500 ease-spring ${
+        scrolled ? "pt-2" : "pt-4"
+      }`}
     >
       <nav
-        className={`mx-auto flex items-center justify-between rounded-full border transition-all duration-500 ${
+        className={`mx-auto flex items-center justify-between rounded-full border transition-all duration-500 ease-spring ${
           scrolled
-            ? "border-teal/10 bg-white/70 backdrop-blur-md shadow-[0_8px_30px_rgba(27,82,101,0.06)]"
-            : "border-transparent bg-white/0"
-        } max-w-6xl px-4 md:px-6 py-3`}
+            ? "border-teal/12 bg-card/75 backdrop-blur-md shadow-[var(--shadow-soft)] max-w-3xl px-3 md:px-4 py-1.5"
+            : "border-transparent bg-card/0 max-w-6xl px-4 md:px-6 py-3"
+        }`}
       >
         <a
           href="#top"
@@ -45,13 +49,32 @@ export default function Navbar() {
           className="group flex items-center gap-2"
           aria-label="ATOL"
         >
-          <LogoMark />
-          <span className="font-display font-extrabold text-teal text-lg tracking-tightest">
+          <motion.div
+            animate={{ scale: scrolled ? 0.78 : 1 }}
+            transition={{ type: "spring", stiffness: 240, damping: 22 }}
+            style={{ willChange: "transform", transformOrigin: "left center" }}
+          >
+            <BrandMark size={36} animated priority />
+          </motion.div>
+          <motion.span
+            animate={{
+              opacity: scrolled ? 0 : 1,
+              x: scrolled ? -8 : 0,
+              width: scrolled ? 0 : "auto"
+            }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            style={{ willChange: "transform, opacity", overflow: "hidden", whiteSpace: "nowrap" }}
+            className="font-display font-extrabold text-teal text-lg tracking-tightest"
+          >
             ATOL
-          </span>
+          </motion.span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-7">
+        <ul
+          className={`hidden md:flex items-center transition-[gap] duration-500 ease-spring ${
+            scrolled ? "gap-4" : "gap-7"
+          }`}
+        >
           {links.map((l) => (
             <li key={l.href}>
               <motion.a
@@ -59,7 +82,9 @@ export default function Navbar() {
                 data-cursor="link"
                 whileHover={{ y: -2 }}
                 transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                className="link-underline text-[13px] font-medium tracking-wide text-teal/85 hover:text-teal"
+                className={`link-underline font-medium tracking-wide text-teal/85 hover:text-teal transition-[font-size] duration-500 ${
+                  scrolled ? "text-[12px]" : "text-[13px]"
+                }`}
               >
                 {l.label}
               </motion.a>
@@ -67,41 +92,44 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:flex items-center gap-3">
-          <LangSwitch />
-          <MagneticButton
-            as="a"
-            href="#contact"
-            cursor="link"
-            className="relative"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full bg-teal text-white text-[13px] font-medium tracking-wide px-5 py-2.5 hover:bg-turq transition-colors">
+        <div className={`hidden md:flex items-center transition-[gap] duration-500 ease-spring ${scrolled ? "gap-2" : "gap-3"}`}>
+          <ThemeToggle compact={scrolled} />
+          <LangSwitch compact={scrolled} />
+          <MagneticButton as="a" href="#contact" cursor="link">
+            <span
+              className={`inline-flex items-center gap-2 rounded-full bg-teal text-canvas font-medium tracking-wide hover:bg-turq dark:bg-turq dark:text-teal-ink dark:hover:bg-turq-bright transition-colors duration-500 ${
+                scrolled ? "px-3.5 py-1.5 text-[12px]" : "px-5 py-2.5 text-[13px]"
+              }`}
+            >
               <span>{t.nav.cta}</span>
               <Arrow />
             </span>
           </MagneticButton>
         </div>
 
-        <button
-          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden grid place-items-center w-10 h-10 rounded-full border border-teal/15"
-        >
-          <span className="relative w-4 h-3 block">
-            <motion.span
-              animate={{ rotate: open ? 45 : 0, y: open ? 5 : 0 }}
-              className="absolute left-0 right-0 top-0 h-[1.5px] bg-teal origin-center"
-            />
-            <motion.span
-              animate={{ opacity: open ? 0 : 1 }}
-              className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-teal"
-            />
-            <motion.span
-              animate={{ rotate: open ? -45 : 0, y: open ? -5 : 0 }}
-              className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-teal origin-center"
-            />
-          </span>
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle compact />
+          <button
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            onClick={() => setOpen((v) => !v)}
+            className="grid place-items-center w-10 h-10 rounded-full border border-teal/15"
+          >
+            <span className="relative w-4 h-3 block">
+              <motion.span
+                animate={{ rotate: open ? 45 : 0, y: open ? 5 : 0 }}
+                className="absolute left-0 right-0 top-0 h-[1.5px] bg-teal origin-center"
+              />
+              <motion.span
+                animate={{ opacity: open ? 0 : 1 }}
+                className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1.5px] bg-teal"
+              />
+              <motion.span
+                animate={{ rotate: open ? -45 : 0, y: open ? -5 : 0 }}
+                className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-teal origin-center"
+              />
+            </span>
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -111,7 +139,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden mt-3 mx-auto max-w-6xl rounded-3xl border border-teal/10 bg-white/85 backdrop-blur-md p-6"
+            className="md:hidden mt-3 mx-auto max-w-6xl rounded-3xl border border-teal/10 bg-card/90 backdrop-blur-md p-6"
           >
             <ul className="flex flex-col gap-4">
               {links.map((l) => (
@@ -130,7 +158,7 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center gap-2 rounded-full bg-teal text-white text-sm font-medium px-5 py-3"
+                  className="inline-flex items-center gap-2 rounded-full bg-teal text-canvas dark:bg-turq dark:text-teal-ink text-sm font-medium px-5 py-3"
                 >
                   {t.nav.cta} <Arrow />
                 </a>
@@ -159,17 +187,5 @@ function Arrow() {
       <path d="M7 17 17 7" />
       <path d="M8 7h9v9" />
     </svg>
-  );
-}
-
-function LogoMark() {
-  return (
-    <span
-      aria-hidden
-      className="relative grid place-items-center w-8 h-8 rounded-full bg-turq/15 ring-1 ring-turq/40"
-    >
-      <span className="block w-2.5 h-2.5 rounded-full bg-turq" />
-      <span className="absolute inset-0 rounded-full ring-1 ring-turq/30 animate-pulse" />
-    </span>
   );
 }

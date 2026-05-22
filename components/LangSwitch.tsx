@@ -15,7 +15,7 @@ export default function LangSwitch({ compact = false }: { compact?: boolean }) {
       role="group"
       aria-label={t.nav.langLabel}
       data-cursor="link"
-      className={`relative inline-flex items-center rounded-full border border-teal/15 bg-white/60 backdrop-blur-sm p-1 ${
+      className={`relative inline-flex items-center rounded-full border border-teal/15 bg-card/60 backdrop-blur-sm p-1 ${
         compact ? "text-[11px]" : "text-[12px]"
       }`}
     >
@@ -24,7 +24,7 @@ export default function LangSwitch({ compact = false }: { compact?: boolean }) {
         animate={{ x: activeIdx * ITEM_W }}
         transition={{ type: "spring", stiffness: 360, damping: 28 }}
         style={{ willChange: "transform", width: ITEM_W }}
-        className="absolute top-1 left-1 bottom-1 rounded-full bg-teal pointer-events-none"
+        className="absolute top-1 left-1 bottom-1 rounded-full bg-teal dark:bg-turq pointer-events-none"
       />
 
       {locales.map((l) => {
@@ -37,7 +37,7 @@ export default function LangSwitch({ compact = false }: { compact?: boolean }) {
             aria-pressed={active}
             style={{ width: ITEM_W }}
             className={`relative z-10 py-1 font-semibold tracking-[0.18em] uppercase text-center transition-colors duration-300 ${
-              active ? "text-white" : "text-teal/70 hover:text-teal"
+              active ? "text-canvas dark:text-teal-ink" : "text-teal/70 hover:text-teal"
             }`}
           >
             {l}

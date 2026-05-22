@@ -102,7 +102,7 @@ function Card({
       className={`group relative h-full overflow-hidden rounded-[28px] border p-7 md:p-9 flex flex-col justify-between ${
         data.accent
           ? "border-turq/30 bg-mist"
-          : "border-teal/10 bg-white hover:border-turq/40"
+          : "border-teal/10 bg-card hover:border-turq/40"
       } transition-colors duration-500`}
     >
       <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
@@ -150,7 +150,7 @@ function Card({
           {data.tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center text-[11px] tracking-wide uppercase font-medium text-teal/70 border border-teal/10 rounded-full px-2.5 py-1 bg-white"
+              className="inline-flex items-center text-[11px] tracking-wide uppercase font-medium text-teal/70 border border-teal/10 rounded-full px-2.5 py-1 bg-card"
             >
               {tag}
             </span>

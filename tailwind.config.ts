@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: ["class", '[data-theme="dark"]'],
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}"
@@ -8,17 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#ffffff",
-        mist: "#F0F8FA",
+        canvas: "rgb(var(--c-canvas) / <alpha-value>)",
+        mist: "rgb(var(--c-mist) / <alpha-value>)",
+        card: "rgb(var(--c-card) / <alpha-value>)",
         teal: {
-          DEFAULT: "#1B5265",
-          deep: "#0F3744",
-          ink: "#0A2630"
+          DEFAULT: "rgb(var(--c-teal) / <alpha-value>)",
+          deep: "rgb(var(--c-teal-deep) / <alpha-value>)",
+          ink: "rgb(var(--c-teal-ink) / <alpha-value>)"
         },
         turq: {
-          DEFAULT: "#5AC3C8",
-          bright: "#6FD9DE",
-          soft: "#A8E1E4"
+          DEFAULT: "rgb(var(--c-turq) / <alpha-value>)",
+          bright: "rgb(var(--c-turq-bright) / <alpha-value>)",
+          soft: "rgb(var(--c-turq-soft) / <alpha-value>)"
         }
       },
       fontFamily: {

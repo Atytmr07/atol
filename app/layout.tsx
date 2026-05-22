@@ -5,6 +5,7 @@ import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageLoader from "@/components/PageLoader";
 import { I18nProvider } from "@/lib/i18n";
+import { ThemeProvider, noFlashScript } from "@/lib/theme";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -25,7 +26,12 @@ export const metadata: Metadata = {
     locale: "tr_TR"
   },
   icons: {
-    icon: "/favicon.svg"
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-512.png", sizes: "512x512", type: "image/png" }
+    ],
+    apple: "/favicon-192.png"
   }
 };
 
@@ -41,14 +47,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="tr" className={jakarta.variable}>
-      <body className="font-sans bg-canvas text-teal selection:bg-turq selection:text-white">
-        <I18nProvider>
-          <PageLoader />
-          <SmoothScroll />
-          <CustomCursor />
-          {children}
-        </I18nProvider>
+    <html lang="tr" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
+      </head>
+      <body className="font-sans bg-canvas text-teal">
+        <ThemeProvider>
+          <I18nProvider>
+            <PageLoader />
+            <SmoothScroll />
+            <CustomCursor />
+            {children}
+          </I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
