@@ -1,0 +1,11 @@
+node_modules
+.claude
+.next
+out
+build
+dist
+.env*.local
+.DS_Store
+*.log
+.vercel
+.turbo
