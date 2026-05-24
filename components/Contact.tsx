@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
 import MagneticButton from "./MagneticButton";
-import AnimatedUnderline from "./AnimatedUnderline";
 import { useI18n } from "@/lib/i18n";
 
 export default function Contact() {
@@ -24,12 +23,9 @@ export default function Contact() {
               {t.contact.titleA}
               <span className="relative inline-block text-turq">
                 {t.contact.titleAccent}
-                <AnimatedUnderline
-                  variant="scribble"
-                  delay={0.3}
-                  duration={1.2}
-                  strokeWidth={4}
-                  className="absolute left-0 right-0 -bottom-3 h-4 text-turq-bright"
+                <span
+                  aria-hidden
+                  className="absolute left-0 right-0 -bottom-1 h-[3px] rounded-full bg-turq-bright"
                 />
               </span>
               {t.contact.titleB}

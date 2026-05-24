@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageLoader from "@/components/PageLoader";
 import ScrollTint from "@/components/ScrollTint";
 import ScrollProgress from "@/components/ScrollProgress";
 import { I18nProvider } from "@/lib/i18n";
 import { ThemeProvider, noFlashScript } from "@/lib/theme";
-import { SoundProvider } from "@/lib/sound";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -57,14 +55,11 @@ export default function RootLayout({
       <body className="font-sans bg-canvas text-teal">
         <ThemeProvider>
           <I18nProvider>
-            <SoundProvider>
-              <PageLoader />
-              <SmoothScroll />
-              <ScrollTint />
-              <ScrollProgress />
-              <CustomCursor />
-              {children}
-            </SoundProvider>
+            <PageLoader />
+            <SmoothScroll />
+            <ScrollTint />
+            <ScrollProgress />
+            {children}
           </I18nProvider>
         </ThemeProvider>
       </body>

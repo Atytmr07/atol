@@ -6,7 +6,6 @@ import MagneticButton from "./MagneticButton";
 import LangSwitch from "./LangSwitch";
 import BrandMark from "./BrandMark";
 import ThemeToggle from "./ThemeToggle";
-import SoundToggle from "./SoundToggle";
 import { useI18n } from "@/lib/i18n";
 
 export default function Navbar() {
@@ -94,7 +93,6 @@ export default function Navbar() {
         </ul>
 
         <div className={`hidden md:flex items-center transition-[gap] duration-500 ease-spring ${scrolled ? "gap-2" : "gap-3"}`}>
-          <SoundToggle compact={scrolled} />
           <ThemeToggle compact={scrolled} />
           <LangSwitch compact={scrolled} />
           <MagneticButton as="a" href="#contact" cursor="link">

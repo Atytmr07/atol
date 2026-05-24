@@ -5,8 +5,9 @@ import {
   motion,
   AnimatePresence,
   LayoutGroup,
-  useMotionValue,
-  useTransform
+  useScroll,
+  useTransform,
+  useSpring
 } from "framer-motion";
 import Reveal from "./Reveal";
 import AnimatedUnderline from "./AnimatedUnderline";
@@ -110,7 +111,6 @@ function computeDims(filteredCount: number) {
 
 export default function CaseStudies() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
-  const pinRef = useRef<HTMLDivElement | null>(null);
   const [category, setCategory] = useState<Category>("all");
   const filtered = projects.filter(
     (p) => category === "all" || p.category === category
@@ -135,74 +135,19 @@ export default function CaseStudies() {
     };
   }, [filtered.length]);
 
-  // Single continuous rAF loop drives BOTH the pin phase and the horizontal
-  // translate.  We intentionally don't subscribe to window 'scroll' events
-  // because Lenis can throttle/skip them; rAF gives us every frame guaranteed.
-  const x = useMotionValue(0);
-  const progress = useMotionValue(0);
-  const [phase, setPhase] = useState<"before" | "pinned" | "after">("before");
-
-  useEffect(() => {
-    let rafId = 0;
-    let lastPhase: "before" | "pinned" | "after" = "before";
-
-    const tick = () => {
-      const el = sectionRef.current;
-      if (!el) {
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-
-      // Skip work when section is well outside the viewport
-      if (rect.bottom < -vh || rect.top > vh * 2) {
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-
-      const scrollable = el.offsetHeight - vh;
-      let newPhase: "before" | "pinned" | "after" = "before";
-      let p = 0;
-
-      if (rect.top > 0) {
-        newPhase = "before";
-        p = 0;
-      } else if (rect.bottom < vh) {
-        newPhase = "after";
-        p = 1;
-      } else {
-        newPhase = "pinned";
-        p = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-      }
-
-      if (newPhase !== lastPhase) {
-        setPhase(newPhase);
-        lastPhase = newPhase;
-      }
-      progress.set(p);
-      x.set(-p * dims.maxX);
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [dims.maxX, dims.sectionH, progress, x]);
-
-  const pinStyle: React.CSSProperties = {
-    position: phase === "pinned" ? "fixed" : "absolute",
-    top:
-      phase === "before"
-        ? 0
-        : phase === "after"
-        ? dims.sectionH - dims.viewportH
-        : 0,
-    left: 0,
-    width: "100vw",
-    height: "100vh"
-  };
-
+  // Drive the horizontal translate from real scroll progress through the
+  // section. `position: sticky` handles the pinning natively — no manual
+  // phase juggling, no fight with Lenis.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"]
+  });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    mass: 0.4
+  });
+  const x = useTransform(progress, (p) => -p * dims.maxX);
   const railScaleX = useTransform(progress, [0, 1], [0, 1]);
 
   return (
@@ -275,12 +220,12 @@ export default function CaseStudies() {
         </div>
       </div>
 
-      {/* Scroll driver — tall outer; child is fixed/absolute pinned manually */}
+      {/* Scroll driver — tall outer; child is sticky-pinned natively */}
       <div
         ref={sectionRef}
         style={{ height: `${dims.sectionH}px`, position: "relative" }}
       >
-        <div ref={pinRef} style={pinStyle} className="overflow-hidden flex items-center">
+        <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center">
           <motion.div
             style={{ x, willChange: "transform" }}
             className="flex items-stretch gap-6 md:gap-8 pl-[8vw] pr-[8vw]"
