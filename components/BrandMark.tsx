@@ -10,8 +10,9 @@ type Props = {
 };
 
 /**
- * ATOL brand mark — official logo PNG (public/logo.png).
- * Pass `animated` to enable entrance + hover micro-animations.
+ * ATOL brand mark — uses logo.png (white bg) in light mode, logo-dark.png
+ * (transparent) in dark mode. The dark variant is hidden in light via Tailwind
+ * dark: variants so we ship one image per theme without JS-driven swaps.
  */
 export default function BrandMark({
   size = 32,
@@ -21,22 +22,39 @@ export default function BrandMark({
 }: Props) {
   const reduce = useReducedMotion();
 
-  const img = (
-    <img
-      src="/logo.png"
-      alt="ATOL"
-      width={size}
-      height={size}
-      loading={priority ? "eager" : "lazy"}
-      decoding="async"
-      draggable={false}
-      style={{ width: size, height: size, display: "block" }}
-      className="object-contain select-none"
-    />
+  const imgs = (
+    <span
+      style={{ width: size, height: size }}
+      className="relative inline-block"
+    >
+      <img
+        src="/logo.png"
+        alt="ATOL"
+        width={size}
+        height={size}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        draggable={false}
+        style={{ width: size, height: size }}
+        className="absolute inset-0 block object-contain select-none dark:hidden"
+      />
+      <img
+        src="/logo-dark.png"
+        alt=""
+        aria-hidden
+        width={size}
+        height={size}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        draggable={false}
+        style={{ width: size, height: size }}
+        className="absolute inset-0 hidden object-contain select-none dark:block"
+      />
+    </span>
   );
 
   if (!animated || reduce) {
-    return <span className={`inline-block ${className}`}>{img}</span>;
+    return <span className={`inline-block ${className}`}>{imgs}</span>;
   }
 
   return (
@@ -48,7 +66,7 @@ export default function BrandMark({
       whileHover={{ rotate: 4, scale: 1.08 }}
       transition={{ type: "spring", stiffness: 220, damping: 16 }}
     >
-      {img}
+      {imgs}
     </motion.span>
   );
 }

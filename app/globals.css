@@ -51,7 +51,10 @@ html,
 body {
   background: rgb(var(--c-canvas));
   color: rgb(var(--c-teal));
-  overflow-x: hidden;
+  /* `clip` hides horizontal overflow without turning the element into a
+     scroll container, so position: sticky / fixed inside still resolve
+     against the viewport.  `hidden` here was breaking sticky for descendants. */
+  overflow-x: clip;
   overscroll-behavior-y: none;
 }
 
@@ -186,6 +189,35 @@ html {
 }
 .field:focus-within .field-bar::after {
   transform: scaleX(1);
+}
+
+/* Section-level progressive tint — driven by ScrollTint (--tint-progress 0..1).
+   Light mode: subtle turquoise wash multiplied for cool drift.
+   Dark mode: turquoise screen for a gentle glow at section transitions. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(var(--c-turq) / 0.045) 60%,
+    rgb(var(--c-turq) / 0.07) 100%
+  );
+  opacity: var(--tint-progress, 0);
+  mix-blend-mode: multiply;
+  transition: opacity 80ms linear;
+}
+[data-theme="dark"] body::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgb(var(--c-turq) / 0.05) 60%,
+    rgb(var(--c-turq) / 0.09) 100%
+  );
+  mix-blend-mode: screen;
 }
 
 /* Noise texture overlay */

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Reveal from "./Reveal";
+import AnimatedUnderline from "./AnimatedUnderline";
 import { useI18n } from "@/lib/i18n";
 
 type Founder = {
@@ -33,7 +34,16 @@ export default function Founders() {
             style={{ fontSize: "clamp(2rem, 4.5vw, 4rem)" }}
           >
             {t.who.foundersTitleA}
-            <span className="text-turq">{t.who.foundersTitleAccent}</span>
+            <span className="relative inline-block text-turq">
+              {t.who.foundersTitleAccent}
+              <AnimatedUnderline
+                variant="double"
+                delay={0.3}
+                duration={1.1}
+                strokeWidth={3}
+                className="absolute left-0 right-0 -bottom-3 h-4 text-turq-bright"
+              />
+            </span>
             {t.who.foundersTitleB}
           </h3>
           <p className="mt-5 max-w-xl text-teal/75 text-base md:text-lg leading-relaxed">

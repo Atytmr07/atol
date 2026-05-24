@@ -2,6 +2,7 @@
 
 import { forwardRef, useRef, useEffect, ReactNode } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useSound } from "@/lib/sound";
 
 type Props = {
   children: ReactNode;
@@ -18,7 +19,13 @@ const MagneticButton = forwardRef<HTMLDivElement, Props>(function MagneticButton
   { children, className = "", as = "button", href, onClick, strength = 0.35, cursor = "link", cursorLabel },
   _forwardedRef
 ) {
+  const { play } = useSound();
   const ref = useRef<HTMLDivElement | null>(null);
+
+  const handleClick = () => {
+    play("click");
+    onClick?.();
+  };
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const innerX = useMotionValue(0);
@@ -75,11 +82,11 @@ const MagneticButton = forwardRef<HTMLDivElement, Props>(function MagneticButton
       className={`inline-block ${className}`}
     >
       {as === "a" ? (
-        <a href={href} onClick={onClick} className="inline-flex items-center">
+        <a href={href} onClick={handleClick} className="inline-flex items-center">
           {content}
         </a>
       ) : (
-        <button type="button" onClick={onClick} className="inline-flex items-center">
+        <button type="button" onClick={handleClick} className="inline-flex items-center">
           {content}
         </button>
       )}

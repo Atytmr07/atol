@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import AnimatedUnderline from "./AnimatedUnderline";
 import { useI18n } from "@/lib/i18n";
 
 const logos = [
@@ -33,11 +34,20 @@ export default function References() {
           </Reveal>
           <Reveal className="md:col-span-8" delay={0.1}>
             <h2
-              className="font-display font-extrabold tracking-tightest text-teal leading-[0.95]"
+              className="relative font-display font-extrabold tracking-tightest text-teal leading-[0.95]"
               style={{ fontSize: "clamp(2.2rem, 5vw, 4.6rem)" }}
             >
               {t.references.titleA}
-              <span className="text-turq">{t.references.titleAccent}</span>
+              <span className="relative inline-block text-turq">
+                {t.references.titleAccent}
+                <AnimatedUnderline
+                  variant="dip"
+                  delay={0.35}
+                  duration={1.2}
+                  strokeWidth={4}
+                  className="absolute left-0 right-0 -bottom-3 h-4 text-turq-bright"
+                />
+              </span>
             </h2>
           </Reveal>
         </div>

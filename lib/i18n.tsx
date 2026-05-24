@@ -308,7 +308,7 @@ export const dict: Record<Locale, Dict> = {
       emailLabel: "E-posta",
       phoneLabel: "Telefon",
       studioLabel: "Stüdyo",
-      studioValue: "Karaköy, İstanbul · Türkiye",
+      studioValue: "Antalya · Türkiye",
       fields: {
         name: { label: "Adın", placeholder: "Adın Soyadın" },
         email: { label: "E-posta", placeholder: "seninadres@ornek.com" },
@@ -526,7 +526,7 @@ export const dict: Record<Locale, Dict> = {
       emailLabel: "Email",
       phoneLabel: "Phone",
       studioLabel: "Studio",
-      studioValue: "Karaköy, Istanbul · Türkiye",
+      studioValue: "Antalya · Türkiye",
       fields: {
         name: { label: "Name", placeholder: "Your full name" },
         email: { label: "Email", placeholder: "you@example.com" },

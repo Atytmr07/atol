@@ -3,13 +3,16 @@
 import { useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/lib/theme";
+import { useSound } from "@/lib/sound";
 
 export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const { theme, toggle } = useTheme();
+  const { play } = useSound();
   const btnRef = useRef<HTMLButtonElement | null>(null);
   const isDark = theme === "dark";
 
   const onClick = () => {
+    play("toggle");
     const el = btnRef.current;
     if (el) {
       const r = el.getBoundingClientRect();

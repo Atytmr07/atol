@@ -1,9 +1,22 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  MotionValue
+} from "framer-motion";
+import dynamic from "next/dynamic";
 import MagneticButton from "./MagneticButton";
 import { useI18n } from "@/lib/i18n";
+
+const HeroAurora = dynamic(() => import("./HeroAurora"), {
+  ssr: false,
+  loading: () => null
+});
 
 const letters = ["A", "T", "O", "L"];
 
@@ -11,6 +24,10 @@ export default function Hero() {
   const { t } = useI18n();
   const ref = useRef<HTMLElement | null>(null);
   const spotlightRef = useRef<HTMLDivElement | null>(null);
+
+  // Mouse position in viewport units (0..1)
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -24,17 +41,19 @@ export default function Hero() {
     const el = spotlightRef.current;
     if (!el) return;
     let rafQueued = 0;
-    let pendingX = 50;
-    let pendingY = 50;
+    let pendingX = 0.5;
+    let pendingY = 0.5;
     const apply = () => {
       rafQueued = 0;
-      el.style.setProperty("--mx", `${pendingX}%`);
-      el.style.setProperty("--my", `${pendingY}%`);
+      el.style.setProperty("--mx", `${pendingX * 100}%`);
+      el.style.setProperty("--my", `${pendingY * 100}%`);
+      mouseX.set(pendingX);
+      mouseY.set(pendingY);
     };
     const onMove = (e: MouseEvent) => {
       const r = el.getBoundingClientRect();
-      pendingX = ((e.clientX - r.left) / r.width) * 100;
-      pendingY = ((e.clientY - r.top) / r.height) * 100;
+      pendingX = (e.clientX - r.left) / r.width;
+      pendingY = (e.clientY - r.top) / r.height;
       if (!rafQueued) rafQueued = requestAnimationFrame(apply);
     };
     el.addEventListener("mousemove", onMove, { passive: true });
@@ -42,7 +61,7 @@ export default function Hero() {
       el.removeEventListener("mousemove", onMove);
       if (rafQueued) cancelAnimationFrame(rafQueued);
     };
-  }, []);
+  }, [mouseX, mouseY]);
 
   return (
     <section
@@ -50,6 +69,11 @@ export default function Hero() {
       id="top"
       className="relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-canvas"
     >
+      {/* WebGL aurora — sits behind grid + spotlight */}
+      <div className="absolute inset-0 pointer-events-none">
+        <HeroAurora />
+      </div>
+
       <div ref={spotlightRef} className="absolute inset-0 bg-grid spotlight noise" />
 
       {/* Decorative orbiting rings (transform-only animation) */}
@@ -78,43 +102,21 @@ export default function Hero() {
         style={{ y, opacity, scale, willChange: "transform, opacity" }}
         className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center"
       >
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.0, duration: 0.6 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/15 bg-card/60 backdrop-blur-sm px-3 py-1.5 text-[11px] font-medium tracking-[0.22em] uppercase text-teal/80"
-        >
-          <span className="relative flex w-1.5 h-1.5">
-            <span className="absolute inset-0 rounded-full bg-turq animate-ping opacity-70" />
-            <span className="relative w-1.5 h-1.5 rounded-full bg-turq" />
-          </span>
-          {t.hero.eyebrow}
-        </motion.span>
-
         <h1
           aria-label="ATOL"
           className="font-display font-extrabold text-turq leading-[0.82] tracking-crush select-none flex items-baseline gap-[0.04em]"
-          style={{ fontSize: "clamp(7rem, 22vw, 22rem)" }}
+          style={{ fontSize: "clamp(7rem, 22vw, 22rem)", perspective: 1200 }}
         >
           {letters.map((ch, i) => (
-            <span key={i} className="inline-block overflow-hidden">
-              <motion.span
-                initial={{ y: "120%", rotate: 8, opacity: 0 }}
-                animate={{ y: 0, rotate: 0, opacity: 1 }}
-                transition={{
-                  delay: 2.15 + i * 0.09,
-                  type: "spring",
-                  stiffness: 220,
-                  damping: 18,
-                  mass: 0.9
-                }}
-                style={{ willChange: "transform, opacity" }}
-                className="inline-block"
-                aria-hidden
-              >
-                {ch}
-              </motion.span>
-            </span>
+            <TiltLetter
+              key={i}
+              ch={ch}
+              idx={i}
+              total={letters.length}
+              mouseX={mouseX}
+              mouseY={mouseY}
+              enterDelay={2.15 + i * 0.09}
+            />
           ))}
         </h1>
 
@@ -162,7 +164,7 @@ export default function Hero() {
       >
         <div className="hidden md:flex flex-col gap-1">
           <span className="text-teal/45">{t.hero.now}</span>
-          <span>Istanbul · 41.0082° N</span>
+          <span>Antalya · 36.8969° N</span>
         </div>
 
         <div className="flex flex-col items-center gap-3 mx-auto md:mx-0">
@@ -178,6 +180,71 @@ export default function Hero() {
         </div>
       </motion.div>
     </section>
+  );
+}
+
+function TiltLetter({
+  ch,
+  idx,
+  total,
+  mouseX,
+  mouseY,
+  enterDelay
+}: {
+  ch: string;
+  idx: number;
+  total: number;
+  mouseX: MotionValue<number>;
+  mouseY: MotionValue<number>;
+  enterDelay: number;
+}) {
+  // Each letter has a notional "center x" along the row (0..1)
+  const letterX = (idx + 0.5) / total;
+
+  // Distance from mouse horizontally; nearer letters tilt more.
+  const offsetX = useTransform([mouseX] as any, (vals: any) => (vals[0] as number) - letterX);
+  const offsetY = useTransform([mouseY] as any, (vals: any) => (vals[0] as number) - 0.5);
+
+  // Rotations from mouse offsets (sign chosen so letter faces the cursor)
+  const rotYRaw = useTransform(offsetX, [-0.6, 0.6], [-18, 18]);
+  const rotXRaw = useTransform(offsetY, [-0.5, 0.5], [10, -10]);
+  // Lift letter forward toward the cursor in z
+  const zRaw = useTransform([offsetX, offsetY] as any, (vals: any) => {
+    const dx = vals[0] as number;
+    const dy = vals[1] as number;
+    const d = Math.hypot(dx, dy);
+    return Math.max(0, 24 - d * 80); // 0..24px toward cursor
+  });
+
+  const rotY = useSpring(rotYRaw, { stiffness: 120, damping: 22, mass: 0.6 });
+  const rotX = useSpring(rotXRaw, { stiffness: 120, damping: 22, mass: 0.6 });
+  const z = useSpring(zRaw, { stiffness: 140, damping: 20 });
+
+  return (
+    <span className="inline-block overflow-hidden" style={{ perspective: 1000 }}>
+      <motion.span
+        initial={{ y: "120%", rotate: 8, opacity: 0 }}
+        animate={{ y: 0, rotate: 0, opacity: 1 }}
+        transition={{
+          delay: enterDelay,
+          type: "spring",
+          stiffness: 220,
+          damping: 18,
+          mass: 0.9
+        }}
+        style={{
+          rotateX: rotX,
+          rotateY: rotY,
+          z,
+          transformStyle: "preserve-3d",
+          willChange: "transform, opacity"
+        }}
+        className="inline-block"
+        aria-hidden
+      >
+        {ch}
+      </motion.span>
+    </span>
   );
 }
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import AnimatedUnderline from "./AnimatedUnderline";
 import { useI18n } from "@/lib/i18n";
 
 type SolutionMeta = { index: string; span: string; accent?: boolean };
@@ -32,11 +33,20 @@ export default function Solutions() {
           </Reveal>
           <Reveal className="md:col-span-8" delay={0.1}>
             <h2
-              className="font-display font-extrabold tracking-tightest text-teal leading-[0.95]"
+              className="relative font-display font-extrabold tracking-tightest text-teal leading-[0.95]"
               style={{ fontSize: "clamp(2.5rem, 6vw, 5.5rem)" }}
             >
               {t.solutions.titleA}
-              <span className="text-turq">{t.solutions.titleAccent}</span>
+              <span className="relative inline-block text-turq">
+                {t.solutions.titleAccent}
+                <AnimatedUnderline
+                  variant="wave"
+                  delay={0.4}
+                  duration={1.2}
+                  strokeWidth={4}
+                  className="absolute left-0 right-0 -bottom-3 h-4 text-turq-bright"
+                />
+              </span>
               <br />
               {t.solutions.titleB}
             </h2>
